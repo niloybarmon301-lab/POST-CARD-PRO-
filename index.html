@@ -1,0 +1,957 @@
+# Build a Complete Premium Web Application — POST CARD PRO
+
+Build a complete, modern, premium, production-ready web application called:
+
+**POST CARD PRO**
+
+Tagline:
+“পুরনো দিনের অনুভূতি, আজকের ভালোবাসার জন্য।”
+
+## Project Overview
+
+Create a beautiful Vintage Love Postcard Generator where users can select from pre-designed vintage postcards, choose romantic quotes, write their own Bengali or English text, customize the typography, preview the postcard, and download it in HD.
+
+The website must feel like a premium vintage postcard archive redesigned as a modern romantic web application.
+
+The application must be fully functional, not just a visual mockup.
+
+## IMPORTANT REQUIREMENTS
+
+- Do NOT include any user photo upload feature.
+- Do NOT include photo editing.
+- Do NOT require users to upload their own images.
+- All postcard artwork must be pre-designed static assets included in the project.
+- Do NOT depend on AI image generation at runtime.
+- Users must be able to create postcards without login.
+- The application must work beautifully on desktop, tablet, and mobile.
+- Primary UI language must be Bengali, with appropriate English labels.
+- Use clean, reusable components and a scalable data architecture.
+- Implement actual postcard rendering and HD download functionality.
+- Implement the 8-second sponsor download gate.
+- Do not create fake functionality or non-working buttons.
+
+Core user experience:
+
+Select Postcard → Select Quote or Write Your Own → Customize → Preview → Download.
+
+---
+
+# 1. BRAND & VISUAL IDENTITY
+
+Brand name:
+POST CARD PRO
+
+Tagline:
+“পুরনো দিনের অনুভূতি, আজকের ভালোবাসার জন্য।”
+
+Design direction:
+
+- Premium vintage
+- Romantic and elegant
+- Old postcard archive aesthetic
+- Dark cinematic interface
+- Deep black and dark brown backgrounds
+- Warm cream typography
+- Subtle gold accents
+- Burgundy/red accent for primary actions
+- Thin gold borders
+- Subtle paper texture
+- Very subtle film grain
+- Soft shadows
+- Elegant rounded corners
+- Minimal, tasteful animations
+- Avoid excessive gradients
+- Avoid childish cartoon UI
+- Avoid bright neon colors
+- Avoid excessive modern SaaS-style cards
+
+The website should feel like a luxury collection of old romantic postcards.
+
+Typography should use beautiful Bengali fonts and elegant serif fonts where appropriate.
+
+Recommended fonts:
+- Noto Serif Bengali
+- Noto Sans Bengali
+- Playfair Display
+- Cormorant Garamond
+- Special Elite
+
+Use suitable font fallbacks if local fonts are unavailable.
+
+---
+
+# 2. HOMEPAGE
+
+Create a visually impressive homepage.
+
+## Navbar
+
+Logo:
+💌 POST CARD PRO
+
+Navigation:
+
+- Home
+- Postcards
+- Quotes
+- Vintage Gallery
+- Categories
+- Favorites
+
+Right-side CTA:
+“✨ Create Postcard”
+
+Mobile navigation must include a working hamburger menu.
+
+## Hero Section
+
+Headline:
+
+“পুরনো দিনের অনুভূতি,
+আজকের ভালোবাসার জন্য।”
+
+Subheadline:
+
+“আপনার প্রিয় মানুষটির জন্য তৈরি করুন একটি সুন্দর Vintage Postcard।”
+
+Primary CTA:
+“✨ পোস্টকার্ড তৈরি করুন”
+
+Secondary CTA:
+“🖼️ Vintage Gallery দেখুন”
+
+Display a beautiful realistic vintage postcard preview beside the hero text.
+
+Use a pre-designed local artwork asset. Do not use user-uploaded images.
+
+## Category Section
+
+Heading:
+“ক্যাটাগরি বেছে নিন”
+
+Categories:
+
+- ❤️ প্রেম
+- 🌹 রোমান্টিক
+- 💔 বিরহ
+- 🥺 মিস করা
+- 🌧️ বৃষ্টি
+- 🌙 রাতের অনুভূতি
+- 💌 প্রেমপত্র
+- 💍 প্রপোজ
+- 🎂 জন্মদিন
+- 💑 Anniversary
+- 🖤 একতরফা প্রেম
+- 🌸 স্মৃতি
+- 🎞️ Classic Vintage
+- 🇧🇩 Bengali Vintage
+
+Each category must be clickable and filter the postcard templates.
+
+## Featured Sections
+
+Create the following sections:
+
+- 🔥 জনপ্রিয় পোস্টকার্ড
+- ✨ নতুন পোস্টকার্ড
+- ❤️ Romantic Collection
+- 🌧️ Rainy Love Collection
+- 💌 Vintage Letter Collection
+
+Each postcard card should display:
+
+- Vintage artwork
+- Short quote preview
+- Category
+- Favorite button
+- “ব্যবহার করুন” button
+
+Clicking “ব্যবহার করুন” must open the generator with that postcard selected.
+
+---
+
+# 3. POSTCARD TEMPLATE LIBRARY
+
+Create a large searchable template library.
+
+Include many demo postcard designs with attractive local placeholder artwork.
+
+Template categories:
+
+- Romantic Couple
+- Old Love Letter
+- Rose
+- Rain
+- Umbrella
+- Moonlight
+- Railway Station
+- Old Café
+- Vintage House
+- Cinema
+- Nature
+- Lake
+- River
+- Sunset
+- Coffee
+- Flowers
+- Envelope
+- Old Paper
+- Newspaper
+- Film Photography
+- Bengali Vintage
+- Sad Love
+- Long Distance
+- Proposal
+- Anniversary
+- Valentine
+
+Each template must have:
+
+- Unique ID
+- Title
+- Category
+- Local artwork path
+- Default quote
+- Text position
+- Default typography
+- Border style
+- Artwork aspect ratio
+- Optional decorative elements
+
+Use a scalable data structure that supports 100+ templates.
+
+Example:
+
+const postcards = [
+  {
+    id: "vp001",
+    title: "Rainy Love",
+    category: "বৃষ্টি",
+    image: "/assets/postcards/rainy-love.webp",
+    defaultQuote: "বৃষ্টির প্রতিটি ফোঁটায় তোমার স্মৃতি খুঁজে পাই।",
+    style: {
+      fontFamily: "elegant",
+      fontSize: 32,
+      alignment: "center",
+      textPosition: "center",
+      borderStyle: "classic"
+    }
+  }
+];
+
+Keep all artwork paths centralized in the data files.
+
+Use local assets so I can replace the demo artwork with my own generated vintage artwork later.
+
+---
+
+# 4. POSTCARD GENERATOR
+
+Create a dedicated generator page.
+
+Page title:
+“💌 Vintage Postcard Generator”
+
+## Step 1: Select Postcard
+
+Heading:
+“১. পোস্টকার্ড নির্বাচন করুন”
+
+Display postcard thumbnails in a responsive grid.
+
+Allow users to select a template and see the selection immediately in the preview.
+
+## Step 2: Select Quote
+
+Heading:
+“২. উক্তি নির্বাচন করুন”
+
+Include a large collection of Bengali romantic quotes.
+
+Example quotes:
+
+“তোমাকে পাওয়ার জন্য নয়, তোমাকে একদিন ভালোবেসেছিলাম—শুধু ভালোবাসার প্রয়োজনে।”
+
+“কিছু মানুষ জীবনে আসে, থেকে যাওয়ার জন্য নয়—মনে থেকে যাওয়ার জন্য।”
+
+“তুমি কাছে না থেকেও আমার প্রতিটি গল্পের সবচেয়ে সুন্দর অংশ।”
+
+“ভালোবাসা কখনো পুরনো হয় না, শুধু স্মৃতিগুলো আরও গভীর হয়।”
+
+“তোমার কথা মনে পড়লে পুরনো দিনের চিঠিগুলোও যেন কথা বলে।”
+
+Add many more original demo quotes.
+
+Each quote must have a “ব্যবহার করুন” button.
+
+Add:
+“🎲 Surprise Me”
+
+Surprise Me must randomly select:
+
+- A postcard
+- A suitable quote
+- A suitable typography style
+
+## Step 3: Custom Text
+
+Heading:
+“✍️ অথবা নিজের লেখা লিখুন”
+
+Provide a large textarea:
+
+Placeholder:
+“এখানে আপনার নিজের লেখা লিখুন...”
+
+Button:
+“লেখাটি ব্যবহার করুন”
+
+Users must be able to:
+
+- Use a ready-made quote
+- Edit a ready-made quote
+- Replace it completely with their own text
+
+Text fields:
+
+প্রাপক:
+Default: “প্রিয়তমা”
+
+মূল লেখা:
+Editable textarea
+
+প্রেরক:
+Default: “ইতি, তোমার...”
+
+তারিখ:
+Optional date field
+
+All fields must update the postcard preview instantly.
+
+---
+
+# 5. TEXT CUSTOMIZATION
+
+Keep the editor simple and intuitive.
+
+Controls:
+
+- Font Family
+- Font Size
+- Bold
+- Italic
+- Text Alignment
+- Letter Spacing
+- Line Height
+- Text Color
+- Text Position
+
+Available font styles:
+
+- Elegant Bengali
+- Handwritten
+- Vintage Serif
+- Typewriter
+- Classic
+- Calligraphy
+- Old Newspaper
+
+Add:
+“Reset Text Style”
+
+Do not make the editor look like Canva.
+
+All customization controls must work and update the preview in real time.
+
+---
+
+# 6. LIVE POSTCARD PREVIEW
+
+Create a large realistic postcard preview.
+
+The selected postcard must appear as an actual vintage postcard.
+
+Include:
+
+- Vintage artwork
+- Decorative border
+- Romantic quote
+- Recipient
+- Sender
+- Optional date
+- Small decorative stamp or seal
+
+The preview must show exactly what will be downloaded.
+
+The postcard preview must be isolated from the website UI so only the postcard itself is exported.
+
+---
+
+# 7. VINTAGE EFFECTS
+
+Add simple visual effect options:
+
+- Original
+- Sepia
+- Old Paper
+- Faded
+- Black & White
+- Film Grain
+- Dust
+- Scratch
+- Coffee Stain
+- Warm Vintage
+
+Effects must be subtle and premium.
+
+Apply effects only to the postcard preview and exported artwork.
+
+Avoid excessive effects that make text difficult to read.
+
+---
+
+# 8. VINTAGE QUOTE GALLERY
+
+Create a separate page or section:
+
+“🖼️ Vintage Quote Gallery”
+
+These are pre-made artwork images that already contain beautiful text.
+
+Example artwork text:
+
+“Some stories never end.”
+
+“Forever begins with a memory.”
+
+“তুমি ছিলে, তাই গল্পটা সুন্দর ছিল।”
+
+“কিছু স্মৃতি কখনো পুরনো হয় না।”
+
+Gallery items are NOT editable.
+
+Users can only:
+
+- View
+- Favorite
+- Download
+
+Create many demo gallery entries and categories.
+
+Use local placeholder assets so I can replace them with my own generated artwork later.
+
+---
+
+# 9. GLOBAL SEARCH
+
+Add a global search box.
+
+Placeholder:
+“উক্তি বা পোস্টকার্ড খুঁজুন...”
+
+Search must work across:
+
+- Postcard templates
+- Quotes
+- Categories
+- Vintage Gallery
+
+Example:
+
+Searching “বৃষ্টি” should display rainy postcards, rainy quotes, and related gallery artwork.
+
+Search must be fast and responsive.
+
+---
+
+# 10. FAVORITES
+
+Allow users to favorite:
+
+- Postcards
+- Quotes
+- Gallery images
+
+Use localStorage for the initial version.
+
+Create:
+“♡ আমার পছন্দ”
+
+No login required.
+
+Favorites must persist after page refresh.
+
+Use unique IDs and avoid duplicate favorites.
+
+---
+
+# 11. HD DOWNLOAD SYSTEM
+
+Main download button:
+
+“⬇️ HD পোস্টকার্ড ডাউনলোড করুন”
+
+Support:
+
+- PNG
+- JPG
+
+Default export quality:
+High resolution / HD.
+
+Use a reliable client-side rendering method such as html-to-image, html2canvas, or an equivalent suitable library.
+
+Recommended implementation:
+
+- Render the postcard at a high-resolution export scale.
+- Use a dedicated postcard export component.
+- Exclude all website UI, controls, buttons, and modals.
+- Do not include any watermark.
+- Preserve Bengali text rendering.
+- Ensure fonts and artwork are loaded before export.
+- Handle download errors gracefully.
+
+The exported file must contain only the postcard artwork.
+
+---
+
+# 12. DOWNLOAD AD GATE — REQUIRED
+
+Before EVERY postcard download, show a premium-looking download gate modal.
+
+Do NOT download immediately when the user clicks the HD download button.
+
+Central configuration:
+
+const SPONSOR_URL = "https://auctionr.org/4/3910de150705aecb73f4e73b066afd3b";
+
+The sponsor URL must be configurable from one central configuration variable.
+
+Do not hardcode the URL in multiple components.
+
+## Download Gate Modal
+
+Title:
+“💌 আপনার পোস্টকার্ড প্রস্তুত”
+
+Description:
+“ডাউনলোড চালু করার আগে Sponsor Page দেখুন।”
+
+Display:
+
+💌 POSTCARD READY
+
+“আপনার Vintage Postcard প্রস্তুত।”
+
+“Sponsor Page খুলুন এবং কয়েক সেকেন্ড অপেক্ষা করুন।”
+
+Button:
+“👁️ Sponsor দেখুন”
+
+When the user clicks the Sponsor button:
+
+1. Open SPONSOR_URL in a new browser tab/window where browser policies permit.
+2. Keep the postcard generator page open.
+3. Start an 8-second countdown.
+4. Do not automatically download the postcard.
+5. Require the user to click the final download button.
+
+Use a safe new-tab opening approach with appropriate security settings.
+
+## Countdown
+
+Display a visually prominent countdown:
+
+08
+07
+06
+05
+04
+03
+02
+01
+
+During countdown display:
+
+“Download প্রস্তুত হচ্ছে...”
+
+The final download button must remain disabled.
+
+After the countdown finishes:
+
+Display:
+“✅ Download Ready”
+
+Button:
+“⬇️ DOWNLOAD NOW”
+
+Only after the countdown finishes should this button become active.
+
+When the user clicks DOWNLOAD NOW:
+
+- Export the current postcard.
+- Download the selected file format.
+- Close the modal after successful download, if appropriate.
+
+Every new download attempt must trigger the download gate again.
+
+Do not allow the countdown to be bypassed by reopening the modal or changing the selected template.
+
+Reset the countdown for every new download attempt.
+
+IMPORTANT:
+
+Do NOT claim that the website can verify whether the user actually watched the external advertisement for 8 seconds.
+
+The website only opens the sponsor URL and implements an 8-second countdown.
+
+The countdown is a client-side timer and is not proof of ad viewing.
+
+The sponsor URL must be configurable from one central variable.
+
+---
+
+# 13. DOWNLOAD MODAL DESIGN
+
+The modal must match the premium vintage website.
+
+Design:
+
+- Dark vintage background
+- Thin gold border
+- Warm cream typography
+- Small vintage decorative elements
+- Elegant shadows
+- Rounded corners
+- Prominent countdown
+- Burgundy CTA button
+
+Example:
+
+💌 POSTCARD READY
+
+“আপনার Vintage Postcard প্রস্তুত।”
+
+“Sponsor Page খুলুন এবং কয়েক সেকেন্ড অপেক্ষা করুন।”
+
+[ 👁️ Sponsor দেখুন ]
+
+08
+
+“Download প্রস্তুত হচ্ছে...”
+
+[ 🔒 Download Locked ]
+
+After countdown:
+
+✓ READY
+
+[ ⬇️ DOWNLOAD NOW ]
+
+The modal must be fully responsive and accessible.
+
+---
+
+# 14. SOCIAL MEDIA EXPORT
+
+Add optional export sizes:
+
+- Postcard
+- Instagram Square
+- Instagram Story
+- Facebook Post
+- WhatsApp Status
+
+The postcard artwork must intelligently fit the selected aspect ratio.
+
+Use appropriate cropping or background extension without distorting the artwork or text.
+
+The export size must be reflected in the preview.
+
+---
+
+# 15. RESPONSIVE DESIGN
+
+Desktop:
+
+- Large postcard preview
+- Editor controls beside or below the preview
+- Spacious layout
+- Elegant archive-style navigation
+
+Tablet:
+
+- Responsive two-column or stacked layout
+
+Mobile:
+
+- Single-column layout
+- Large postcard preview
+- Easy touch controls
+- Sticky download button at the bottom when appropriate
+- Compact editor sections
+- Mobile-friendly download modal
+
+Ensure:
+
+- No horizontal overflow
+- No broken cards
+- No tiny text
+- Buttons are easy to tap
+- Bengali text wraps correctly
+- Preview scales proportionally
+
+---
+
+# 16. NAVIGATION
+
+Navbar brand:
+
+💌 POST CARD PRO
+
+Links:
+
+- Home
+- Postcards
+- Quotes
+- Vintage Gallery
+- Categories
+- Favorites
+
+Right-side CTA:
+“✨ Create Postcard”
+
+Mobile:
+
+- Working hamburger menu
+- Smooth navigation
+- Close menu after selecting a link
+
+---
+
+# 17. FOOTER
+
+Brand:
+
+💌 POST CARD PRO
+
+Tagline:
+
+“পুরনো দিনের অনুভূতি, আজকের ভালোবাসার জন্য।”
+
+Links:
+
+- Home
+- Postcards
+- Quotes
+- Gallery
+- Privacy Policy
+- Terms
+- Contact
+
+Add a copyright notice.
+
+---
+
+# 18. ADMIN-FRIENDLY DATA STRUCTURE
+
+Create clean arrays or JSON data files.
+
+Recommended project architecture:
+
+/public/assets/postcards/
+/public/assets/gallery/
+/public/assets/fonts/
+
+/src
+  /components
+  /pages
+  /data
+    postcards.js
+    quotes.js
+    gallery.js
+    categories.js
+  /config
+    sponsor.js
+  /hooks
+  /utils
+  /styles
+
+Example:
+
+postcards = [
+  {
+    id: "vp001",
+    title: "Rainy Love",
+    category: "বৃষ্টি",
+    image: "/assets/postcards/rainy-love.webp",
+    defaultQuote: "বৃষ্টির প্রতিটি ফোঁটায় তোমার স্মৃতি খুঁজে পাই।",
+    style: {
+      fontFamily: "elegant",
+      fontSize: 32,
+      alignment: "center",
+      textPosition: "center",
+      borderStyle: "classic"
+    }
+  }
+];
+
+quotes = [
+  {
+    id: "q001",
+    text: "কিছু স্মৃতি কখনো পুরনো হয় না।",
+    category: "স্মৃতি"
+  }
+];
+
+gallery = [
+  {
+    id: "g001",
+    image: "/assets/gallery/vintage-memory.webp",
+    category: "Vintage Love",
+    title: "Vintage Memory"
+  }
+];
+
+Make adding 100+ postcards, 500+ quotes, and 100+ gallery images extremely easy.
+
+---
+
+# 19. PERFORMANCE
+
+Optimize the website for fast loading.
+
+Use:
+
+- Lazy loading
+- Responsive images
+- WebP artwork where appropriate
+- Code splitting where appropriate
+- Efficient rendering
+- Minimal unnecessary animations
+- Optimized font loading
+- Reusable components
+- Avoid loading every artwork at once
+
+The generator should remain responsive while editing text and effects.
+
+---
+
+# 20. SEO
+
+Create SEO-friendly metadata.
+
+Title:
+
+“POST CARD PRO – প্রেমের উক্তি দিয়ে সুন্দর পোস্টকার্ড তৈরি করুন”
+
+Description:
+
+“অনলাইনে তৈরি করুন সুন্দর Vintage Love Postcard। পছন্দের ডিজাইন ও প্রেমের উক্তি নির্বাচন করুন, নিজের লেখা যোগ করুন এবং HD পোস্টকার্ড ডাউনলোড করুন।”
+
+Use:
+
+- Semantic HTML
+- Proper heading hierarchy
+- SEO-friendly category pages
+- Open Graph metadata
+- Social sharing metadata
+- Descriptive image alt text
+- Canonical URL configuration
+
+---
+
+# 21. ACCESSIBILITY & USER EXPERIENCE
+
+The website must be extremely easy to understand.
+
+A first-time visitor should be able to create a postcard without instructions.
+
+Ensure:
+
+- Keyboard-accessible controls
+- Accessible modal behavior
+- Visible focus states
+- Proper labels for inputs
+- Sufficient text contrast
+- Screen-reader-friendly buttons
+- Reduced-motion support
+- Clear download error messages
+
+Do not add unnecessary complexity.
+
+---
+
+# 22. IMPORTANT CONTENT RULE
+
+Do NOT make this website dependent on AI generation at runtime.
+
+All artwork should be pre-generated or static local assets.
+
+I will create the vintage artwork separately and add the images later.
+
+Use attractive demo artwork placeholders if actual assets are unavailable.
+
+Keep the asset system clean and easy to replace.
+
+---
+
+# 23. FINAL QUALITY REQUIREMENTS
+
+Build the complete working application with:
+
+- Homepage
+- Postcard template library
+- Category filtering
+- Search
+- Romantic quote library
+- Custom text editor
+- Live postcard preview
+- Typography customization
+- Vintage effects
+- Vintage quote gallery
+- Favorites using localStorage
+- PNG and JPG HD export
+- Social media export ratios
+- Mandatory 8-second sponsor download gate
+- Responsive navigation
+- Footer
+- SEO metadata
+- Accessible UI
+- Clean project architecture
+
+The final website must look like a real premium product, not a basic demo.
+
+Focus heavily on:
+
+- Beautiful Bengali typography
+- Elegant spacing
+- Realistic vintage postcard preview
+- Premium dark UI
+- Smooth transitions
+- Responsive layout
+- Easy customization
+- Fast HD download
+- Polished sponsor download gate
+
+Avoid:
+
+- Excessive neon
+- Childish colors
+- Overly complicated editor
+- Unnecessary dashboards
+- Photo upload
+- Photo editing
+- AI image upload
+- Cluttered interface
+- Fake or non-functional buttons
+
+The final product must deliver this experience:
+
+“Choose a beautiful vintage postcard, choose or write a love quote, customize the text, preview it, open the sponsor page, wait 8 seconds, and download the HD postcard.”
+
+Build the application with production-quality code, reusable components, clean data files, and a polished premium visual design.
+
+**Website Name: POST CARD PRO**
+
+**Sponsor URL: https://auctionr.org/4/3910de150705aecb73f4e73b066afd3b**
